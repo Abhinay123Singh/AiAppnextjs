@@ -1,0 +1,64 @@
+.page {
+  --gray-rgb: 0, 0, 0;
+  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
+  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
+
+  --button-primary-hover: green;
+  --button-secondary-hover: #f2;
+
+  /* ⚡ add global colors */
+  --background: #8A2BE2;
+  --foreground: #171717;
+  --primary: #8A2BE2;   /* user bubble */
+  --secondary: #1e1; /* AI bubble */
+
+  display: grid;
+  grid-template-rows: 20px 1fr 20px;
+  align-items: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 80px;
+  gap: 64px;
+  font-family: var(--font-geist-sans);
+
+  color: var(--foreground,#8A2BE2);
+  background: var(--background);
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --gray-rgb: 255, 255, 255;
+    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
+    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
+
+    --button-primary-hover: #8B008B;
+    --button-secondary-hover: #1a1a1a;
+
+    /* ⚡ dark mode overrides */
+    --background: #0a0a0a;
+    --foreground: #8B008B;
+    --primary: #0078ff;
+    --secondary: ##00BFFF;
+  }
+}
+
+/* ===== CHAT STYLES ⚡ add this ===== */
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 10px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 15px;
+}
+
+.user-message {
+  background: var(--primary);
+  color: green;
+  align-self: flex-end;
+}
+
+.ai-message {
+  background: var(--secondary);
+  color: orange;
+  align-self: flex-start;
+}
